@@ -1,9 +1,17 @@
+export type ProjectCategory = 'AI' | 'Open source' | 'Product' | 'Other'
+
 type Project = {
   name: string
   description: string
   link: string
   tags: string[]
+  category: ProjectCategory
   id: string
+}
+
+type NavItem = {
+  label: string
+  href: string
 }
 
 type WorkExperience = {
@@ -44,6 +52,22 @@ type SocialLink = {
 export const NAME = 'Kavish Soningra'
 export const ROLE = 'Co-Founder & CTO, AltOps'
 export const LOCATION = 'Miami, Florida'
+export const TIMEZONE = 'America/New_York'
+export const STATUS = 'Building AltOps'
+
+export const TAGLINES = [
+  'Co-Founder & CTO at AltOps',
+  'Agents that finish the work',
+  'AI for the back office',
+  'Shipping since high school',
+]
+
+export const NAV: NavItem[] = [
+  { label: 'Work', href: '#work' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Awards', href: '#awards' },
+  { label: 'Contact', href: '#contact' },
+]
 
 export const INTRO = [
   'Technical founder and engineer building AI systems that do real work.',
@@ -57,6 +81,7 @@ export const PROJECTS: Project[] = [
       'Multi-agent clinical simulator TCU medical students use to interview virtual patients, order tests, reach a diagnosis, and get immediate feedback on their reasoning. Faculty said it beat the $30K/year software they were already paying for.',
     link: 'https://www.diseasequest.com/',
     tags: ['Multi-agent', 'Medical education'],
+    category: 'AI',
     id: 'project-diseasequest',
   },
   {
@@ -65,6 +90,7 @@ export const PROJECTS: Project[] = [
       'Consent-based desktop app that captures screen activity and system audio during research sessions, then turns it into privacy-redacted viewer journeys using OCR, accessibility data, and local transcription. Used by Optimal Strategix Group in a study for Paramount Pictures.',
     link: 'https://meridiananalytics.app',
     tags: ['OCR', 'Local transcription', 'Privacy-first'],
+    category: 'AI',
     id: 'project-meridian',
   },
   {
@@ -73,6 +99,7 @@ export const PROJECTS: Project[] = [
       'AI overlay for students and professionals that transcribes calls and lectures, generates study material, and answers questions in place — no context switching.',
     link: 'https://www.fasterflow.co/',
     tags: ['2,700 users'],
+    category: 'AI',
     id: 'project-fasterflow',
   },
   {
@@ -81,6 +108,7 @@ export const PROJECTS: Project[] = [
       'Ingests Google Drive, Slack, and email into a markdown knowledge graph and answers executive questions with citations to specific source nodes. Markdown is the database; permissions mirror the source systems and are enforced at three layers, so a CEO and a contractor get different answers to the same question.',
     link: 'https://github.com/Kavish2040/Company_Brain',
     tags: ['Knowledge graph', 'Permission-aware'],
+    category: 'Open source',
     id: 'project-company-brain',
   },
   {
@@ -89,6 +117,7 @@ export const PROJECTS: Project[] = [
       'Open-source Python library giving AI applications persistent memory and semantic search over past conversations.',
     link: 'https://pypi.org/project/statecall/',
     tags: ['Open source', '2,468+ downloads'],
+    category: 'Open source',
     id: 'project-statecall',
   },
   {
@@ -97,6 +126,7 @@ export const PROJECTS: Project[] = [
       'Open-source framework for evaluating LLM applications — traditional metrics, LLM-as-judge scoring, statistical validation, and multimodal evaluation. Generates eval plans from natural language and audits the reliability, validity, and bias of the metrics themselves.',
     link: 'https://pypi.org/project/evalx/',
     tags: ['Open source', '1,400+ downloads'],
+    category: 'Open source',
     id: 'project-evalx',
   },
   {
@@ -105,6 +135,7 @@ export const PROJECTS: Project[] = [
       'Crew-scheduling system officially adopted across TCU Athletics. Crew members submit availability; admins assign shifts, manage positions, push updates, and generate reports.',
     link: 'https://frogcrew.tcu.edu/',
     tags: ['Adopted by TCU Athletics'],
+    category: 'Product',
     id: 'project-frogcrew',
   },
   {
@@ -113,6 +144,7 @@ export const PROJECTS: Project[] = [
       'Portable device that reads printed text aloud for blind and visually impaired users — Tesseract OCR on a Raspberry Pi with a camera module. Installed at the Victoria Memorial School for the Blind in Mumbai and featured on national news.',
     link: 'https://ibb.co/RHtjLrQ',
     tags: ['Hardware', '2022'],
+    category: 'Other',
     id: 'project-smartpireader',
   },
   {
@@ -121,6 +153,7 @@ export const PROJECTS: Project[] = [
       'End-to-end website and booking platform for my dad’s travel agency — one-way, round-trip, and multi-city flight search plus hotels and packages. 500+ people have booked through it.',
     link: 'https://bellacorsadestinations.com/',
     tags: ['500+ bookings'],
+    category: 'Product',
     id: 'project-bella-corsa',
   },
   {
@@ -129,6 +162,7 @@ export const PROJECTS: Project[] = [
       'Co-wrote and self-published a study guide to the ICSE Class IX and X English poetry syllabus, sold on Amazon India.',
     link: 'https://www.amazon.in/POEMS-CLASS-ENGLISH-POEMS-GUIDE/dp/B08X1929DM',
     tags: ['Book', '2021'],
+    category: 'Other',
     id: 'project-ace-the-poems',
   },
 ]

@@ -1,15 +1,20 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
-import { Header } from './header'
 import { Footer } from './footer'
 import { ThemeProvider } from 'next-themes'
+import { AmbientBackground } from '@/components/ambient-background'
+import { Dock } from '@/components/dock'
+import { ScrollProgress } from '@/components/ui/scroll-progress'
 import { WEBSITE_URL } from '@/lib/constants'
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#ffffff',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+  ],
 }
 
 export const metadata: Metadata = {
@@ -59,13 +64,15 @@ export default function RootLayout({
           storageKey="theme"
           defaultTheme="system"
         >
+          <ScrollProgress className="fixed z-50 bg-gradient-to-r from-accent-500 via-sky-400 to-emerald-400" />
+          <AmbientBackground />
           <div className="flex min-h-screen w-full flex-col font-[family-name:var(--font-geist)]">
-            <div className="relative mx-auto w-full max-w-screen-sm flex-1 px-4 pt-20">
-              <Header />
+            <div className="relative mx-auto w-full max-w-screen-sm flex-1 px-4 pt-20 pb-24">
               {children}
               <Footer />
             </div>
           </div>
+          <Dock />
         </ThemeProvider>
       </body>
     </html>

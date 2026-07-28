@@ -69,18 +69,19 @@ function ThemeSwitch() {
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-zinc-100 px-0 py-4 dark:border-zinc-800">
-      <div className="flex items-center justify-between">
-        <a href={`mailto:${EMAIL}`}>
-          <TextLoop className="text-xs text-zinc-500">
+    <footer className="mt-20 border-t border-zinc-100 py-5 dark:border-zinc-900">
+      <div className="flex items-center justify-between gap-4">
+        <a
+          href={`mailto:${EMAIL}`}
+          className="text-zinc-500 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+        >
+          <TextLoop className="text-xs">
             <span>© 2026 {NAME}.</span>
             <span>Building in Miami.</span>
             <span>Say hello.</span>
           </TextLoop>
         </a>
-        <div className="text-xs text-zinc-400">
-          <ThemeSwitch />
-        </div>
+        <ThemeSwitch />
       </div>
     </footer>
   )

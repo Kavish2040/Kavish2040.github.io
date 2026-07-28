@@ -1,6 +1,14 @@
 @import 'tailwindcss';
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  --color-accent-50: #eef2ff;
+  --color-accent-300: #a5b4fc;
+  --color-accent-400: #818cf8;
+  --color-accent-500: #6366f1;
+  --color-accent-600: #4f46e5;
+}
+
 /*
   The default border color has changed to `currentColor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
@@ -13,5 +21,47 @@
   ::backdrop,
   ::file-selector-button {
     border-color: var(--color-gray-200, currentColor);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-accent-500) 28%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  /* Gradient hairline used under section headings */
+  .rule-fade {
+    background: linear-gradient(
+      to right,
+      color-mix(in oklab, currentColor 22%, transparent),
+      transparent
+    );
+  }
+
+  /* Frosted panel used by the dock and contact card */
+  .glass {
+    background-color: color-mix(in oklab, white 72%, transparent);
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+
+  .dark .glass {
+    background-color: color-mix(in oklab, var(--color-zinc-900) 72%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
